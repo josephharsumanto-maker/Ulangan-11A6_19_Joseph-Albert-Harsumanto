@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Nilai Siswa</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6fb;
+    color:#333;
+    transition:0.3s;
+}
+
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+    padding:30px 0;
+}
+
+header{
+    margin-bottom:30px;
+}
+
+header small{
+    color:#4f46e5;
+    letter-spacing:2px;
+    font-weight:bold;
+}
+
+header h1{
+    font-size:42px;
+    margin-top:10px;
+}
+
+.top-section{
+    display:grid;
+    grid-template-columns:300px 1fr 1fr;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.profile{
+    text-align:center;
+}
+
+.profile img{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+.profile p{
+    color:#777;
+}
+
+.tag{
+    display:inline-block;
+    background:#eef2ff;
+    color:#4f46e5;
+    padding:8px 15px;
+    border-radius:20px;
+    margin:5px;
+    font-size:14px;
+}
+
+.info-grid{
+    display:grid;
+    gap:15px;
+}
+
+.info-item{
+    background:#f8fafc;
+    padding:10px;
+    border-radius:10px;
+}
+
+.info-item small{
+    color:#777;
+}
+
+.section-title{
+    margin:40px 0 20px;
+}
+
+.nilai-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.nilai-card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.nilai-card h3{
+    margin-bottom:10px;
+}
+
+.nilai-card span{
+    font-size:32px;
+    font-weight:bold;
+    color:#4f46e5;
+}
+
+.statistik{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.stat-box{
+    background:white;
+    border-radius:15px;
+    text-align:center;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.stat-box h2{
+    color:#4f46e5;
+    font-size:35px;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.project{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.nomor{
+    width:45px;
+    height:45px;
+    background:#eef2ff;
+    color:#4f46e5;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#4f46e5;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.tools{
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+}
+
+.tools button{
+    width:auto;
+    padding:10px 20px;
+}
+
+footer{
+    margin-top:40px;
+    text-align:center;
+    color:#666;
+}
+
+/* DARK MODE */
+
+.dark{
+    background:#111827;
+    color:white;
+}
+
+.dark .card,
+.dark .nilai-card,
+.dark .stat-box,
+.dark .project{
+    background:#1f2937;
+    color:white;
+}
+
+.dark .info-item{
+    background:#374151;
+}
+
+@media(max-width:900px){
+
+.top-section{
+    grid-template-columns:1fr;
+}
+
+.statistik{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <small>MATA PELAJARAN TIK</small>
+    <h1>Profil Siswa Kelas XI</h1>
+
+    <div class="tools">
+        <button onclick="gantiTema()">🌙 Dark Mode</button>
+    </div>
+</header>
+
+<section class="top-section">
+
+    <div class="card profile">
+
+        <img src="WhatsApp Image 2026-05-23 at 8.42.03 PM.jpeg">
+
+        <h2>Joseph Albert Harsumanto</h2>
+        <p>Siswa Kolese Kanisius Jakarta</p>
+
+        <br>
+
+        <span class="tag">XI A6</span>
+        <span class="tag">19</span>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Biodata</h2>
+
+        <br>
+
+        <div class="info-grid">
+
+            <div class="info-item">
+                <small>Nama</small>
+                <p>Joseph Albert Harsumanto</p>
+            </div>
+
+            <div class="info-item">
+                <small>Kelas</small>
+                <p>XI A6</p>
+            </div>
+
+            <div class="info-item">
+                <small>Sekolah</small>
+                <p>Kolese Kanisius</p>
+            </div>
+
+            <div class="info-item">
+                <small>Hobi</small>
+                <p>Coding, Voli & Sepak Bola</p>
+            </div>
+
+            <div class="info-item">
+                <small>Cita-cita</small>
+                <p>Software Engineer & Astronaut</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Tentang Saya</h2>
+
+        <br>
+
+        <p>
+            Saya adalah siswa kelas XI yang memiliki minat pada bidang
+            teknologi dan pengembangan website. Selama semester ini saya
+            telah mempelajari HTML, CSS, dan JavaScript untuk membuat
+            berbagai website yang menarik, interaktif, dan responsif. 
+            saya juga memiliki hobi olahraga seperti bermain voli dan sepak bola 
+            saya juga memiliki cita cita lain yaitu untuk menjadi astronaut.
+        </p>
+
+        <br>
+
+        
+
+    </div>
+
+</section>
+
+<h2 class="section-title">Nilai Semester</h2>
+
+<div class="nilai-grid">
+
+    <div class="nilai-card">
+        <h3>Tugas container & grid</h3>
+        <span>80</span>
+    </div>
+
+    <div class="nilai-card">
+        <h3>Tugas Web Table</h3>
+        <span>100</span>
+    </div>
+
+    <div class="nilai-card">
+        <h3>Tugas Card Game</h3>
+        <span>80</span>
+    </div>
+
+    <div class="nilai-card">
+        <h3>Tugas Analisis Javascript</h3>
+        <span>100</span>
+    </div>
+
+    <div class="nilai-card">
+        <h3>Ulangan Harian 1</h3>
+        <span>95</span>
+    </div>
+
+</div>
+
+<h2 class="section-title">Statistik Nilai</h2>
+
+<div class="statistik">
+
+    <div class="stat-box">
+        <h2 id="rataRata">0</h2>
+        <p>Rata-rata</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>100</h2>
+        <p>Nilai Tertinggi</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>80</h2>
+        <p>Nilai Terendah</p>
+    </div>
+
+</div>
+
+<h2 class="section-title">Project Semester</h2>
+
+<div class="project-grid">
+
+    <div class="project">
+        <div class="nomor">01</div>
+        <h3>Website Biodata</h3>
+        <p>Membuat website  sederhana menggunakan bootstrap Container and Grid mengenai informasi biodata diri saya sendiri.</p>
+        <button onclick="window.location.href='Container and. Grid_Joseph Albert Harsumanto_11A6_19.html'">
+            Lihat Project
+        </button>
+    </div>
+
+    <div class="project">
+        <div class="nomor">02</div>
+        <h3>Web Table</h3>
+        <p>Membuat website sederhana menggunakan bootstrap untuk menampilkan data siswa dalam bentuk tabel dengan penerapan table styling,utilities dan typography agar informasi terlihat lebih rapi dan jelas.</p>
+        <button onclick="window.location.href='NIlai Tambahan_19_11a6_Joseph Albert Harsumanto.html'">
+            Lihat Project
+        </button>
+    </div>
+
+    <div class="project">
+        <div class="nomor">03</div>
+        <h3>Card Game</h3>
+        <p>Membuat website berisikan card karakter menggunakan bootstrap card,grid dan utilities untuk menampilkan infomrasi karakter secara rapi dan terstruktur.</p>
+        <button onclick="window.location.href='Tugas Card Game_11a6_19_Joseph Albert Harsumanto.html'">
+            Lihat Project
+        </button>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Dashboard Nilai Siswa | Kolese Kanisius
+</footer>
+
+</div>
+
+<script>
+
+// DATA NILAI
+const nilai = [94,94,94,94,94];
+
+// HITUNG RATA-RATA
+let total = 0;
+
+for(let i = 0; i < nilai.length; i++){
+    total += nilai[i];
+}
+
+let rata = (total / nilai.length).toFixed(1);
+
+document.getElementById("rataRata").innerHTML = rata;
+
+// TANGGAL HARI INI
+const hariIni = new Date();
+
+document.getElementById("tanggal").innerHTML =
+"Terakhir diperbarui: " + hariIni.toLocaleDateString('id-ID');
+
+// DARK MODE
+function gantiTema(){
+    document.body.classList.toggle("dark");
+}
+
+// PROJECT ALERT
+function lihatProject(nama){
+    alert("Membuka Project: " + nama);
+}
+
+</script>
+
+</body>
+</html>
